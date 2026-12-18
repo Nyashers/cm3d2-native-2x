@@ -1,0 +1,11 @@
+# Keep the repository documentation-only (publish binaries via GitHub Releases)
+*.dll
+*.pdb
+*.exe
+*.zip
+*.7z
+*.cache
+cm3d2_profile.enable
+cm3d2_profile.txt
+.DS_Store
+Thumbs.db
