@@ -1,0 +1,64 @@
+name: "Bug Report / Баг-репорт / バグ報告"
+description: "Report a crash, freeze, or compatibility issue with cm3d2.dll"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before reporting, please check if the same issue also happens with the original `cm3d2.dll` (`###cm3d2.dll`).
+        Перед отправкой проверьте, повторяется ли проблема на оригинальном `cm3d2.dll` (`###cm3d2.dll`).
+        報告前に、元の `cm3d2.dll` (`###cm3d2.dll`) でも同じ現象が出るか確認してください。
+
+  - type: input
+    id: release_version
+    attributes:
+      label: "Release version / Версия релиза / バージョン"
+      placeholder: "v1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: game_branch
+    attributes:
+      label: "Game version / Версия игры / ゲームバージョン"
+      options:
+        - "COM3D2 2.x (e.g. 2.36.x / 2.40.x)"
+        - "COM3D2 2.x + CM3D2 Compatibility Mode"
+        - "Other (note: COM3D2 2.5 is untested/unsupported)"
+    validations:
+      required: true
+
+  - type: input
+    id: loader_stack
+    attributes:
+      label: "Loader & main plugins / Загрузчик и плагины / ローダーと主要プラグイン"
+      placeholder: "BepInEx 5.4.23, SybarisLoader, ShortStartLoader, ShortMenuLoader, ModRefresh..."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: repro_orig
+    attributes:
+      label: "Happens on original KISS cm3d2.dll? / Есть на оригинале? / 公式DLLでも再現する?"
+      options:
+        - "No, only with this cm3d2.dll"
+        - "Yes, happens on both"
+        - "Haven't checked yet"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "What happened & steps to reproduce / Описание / 内容と再現手順"
+      placeholder: "Which scene, what triggered it, and how to reproduce..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / Логи / ログ (output_log.txt, BepInEx/LogOutput.log)"
+      description: "Paste relevant lines or attach COM3D2x64_Data/output_log.txt / BepInEx/LogOutput.log."
+      render: text
