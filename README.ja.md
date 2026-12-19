@@ -3,11 +3,12 @@
 [English](README.md) | [Русский](README.ru.md) | **日本語**
 
 [![Release](https://img.shields.io/github/v/release/Nyashers/cm3d2-native-2x?style=flat-square)](https://github.com/Nyashers/cm3d2-native-2x/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/Nyashers/cm3d2-native-2x/build.yml?branch=main&style=flat-square)](https://github.com/Nyashers/cm3d2-native-2x/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/Windows-x64-blue?style=flat-square)](#動作環境と互換性)
 
 [krypto5863](https://github.com/krypto5863) 氏の再構築ソースをベースに、COM3D2 2.x 実機向けに修正・高速化した `COM3D2x64_Data\Plugins\cm3d2.dll` (x64) 差し替え版です (2.36.2 で動作確認済み)。
 
-このリポジトリにはドキュメント・変更履歴・Issue のみを置いています。バイナリ本体は [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases) からダウンロードしてください (ソースコードは非公開です)。
+このリポジトリには C++17 ソースコード一式、コントラクトテスト、GitHub Actions ビルド設定が含まれています。ビルド済みバイナリは [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases) からダウンロードできます。
 
 ## オリジナル版および krypto5863 版からの変更点
 
@@ -48,6 +49,18 @@
 4. そのまま起動します。BepInEx が入っていれば初回起動時に `BepInEx\cache\cm3d2_folder_<hash>.cache` が作られ、次回から自動でキャッシュが使われます。
 
 元に戻すときは `cm3d2.dll` を消して `###cm3d2.dll` の名前を戻してください (必要なら `BepInEx\cache\cm3d2_folder_*.cache` も削除)。
+
+## ソースからのビルド
+
+Windows x64、Visual Studio 2022 (MSVC C++17)、CMake 3.21+ が必要です。
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure
+```
+
+出力先は `build\Release\cm3d2_reconstructed.dll` です (`COM3D2x64_Data\Plugins\cm3d2.dll` にリネームして配置します)。`.\build.ps1 -Config Release` でもビルドできます。
 
 ## 動作環境と互換性
 

@@ -1,15 +1,16 @@
-Binary Distribution License
+MIT License
 
-Copyright (c) 2026 Contributors. All rights reserved.
+Copyright (c) 2026 Nyashers
 
-This release provides precompiled binary builds of `cm3d2.dll` (x64) derived
-from the public-domain `cm3d2.dll` source reconstruction by krypto5863
-(released under The Unlicense) with additional performance, compatibility, and
-stability improvements.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Permission is granted to download, install, use, and redistribute the
-unmodified binary release archive for personal, non-commercial use with
-COM3D2, provided that `THIRD_PARTY_NOTICES.txt` is kept intact.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -19,6 +20,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Third-party open-source components linked into `cm3d2.dll` (Kirikiri Z TJS2 /
-KAGParser, stb_vorbis, stb_image) retain their respective licenses; see
-`THIRD_PARTY_NOTICES.txt` for full copyright notices and license texts.
+---
+
+Attribution & third-party components:
+- Upstream base: krypto5863's cm3d2.dll reconstruction (The Unlicense / public domain).
+- Vendored libraries in `third_party/` (Kirikiri Z `tjs2` / `KAGParser` under
+  BSD-3-Clause; `stb_vorbis` and `stb_image` under MIT / Public Domain) keep
+  their own licenses. See `THIRD_PARTY_NOTICES.txt` for full license texts.

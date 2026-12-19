@@ -1,11 +1,26 @@
-# Keep the repository documentation-only (publish binaries via GitHub Releases)
+# Build outputs
+build/
+out/
+dist/
+.vs/
+CMakeUserPresets.json
+
+# Binaries and debug symbols
 *.dll
-*.pdb
 *.exe
+*.pdb
+*.lib
+*.exp
+*.obj
+*.ilk
 *.zip
 *.7z
+
+# Runtime caches and profiler output
 *.cache
 cm3d2_profile.enable
 cm3d2_profile.txt
+
+# OS files
 .DS_Store
 Thumbs.db

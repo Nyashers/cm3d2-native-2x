@@ -8,7 +8,7 @@
 
 ### v1.0.0 (2026-12-18)
 
-First public binary release based on [krypto5863](https://github.com/krypto5863)'s x64 `cm3d2.dll` source reconstruction.
+First public release based on [krypto5863](https://github.com/krypto5863)'s x64 `cm3d2.dll` source reconstruction.
 
 #### ABI & Compatibility
 - Implemented the 5 legacy 2.x `DLL_FileSystemDelegate_*` exports (`CreateFile`, `DeleteFile`, `SetCallBackForIsExistent`, `SetCallBackForMallocFile`, `SetCallBackForCreateFile`) needed by 2.x `Assembly-CSharp-firstpass` (220 total exports vs 215 upstream; targeted and tested on COM3D2 2.x only).
@@ -35,7 +35,7 @@ First public binary release based on [krypto5863](https://github.com/krypto5863)
 
 ### v1.0.0 (2026-12-18)
 
-Первый публичный бинарный релиз на базе x64-реконструкции `cm3d2.dll` от [krypto5863](https://github.com/krypto5863).
+Первый публичный релиз на базе x64-реконструкции `cm3d2.dll` от [krypto5863](https://github.com/krypto5863).
 
 #### ABI и совместимость
 - Добавлены 5 недостающих экспортов `DLL_FileSystemDelegate_*` из 2.x (`CreateFile`, `DeleteFile`, `SetCallBackForIsExistent`, `SetCallBackForMallocFile`, `SetCallBackForCreateFile`), нужных для `Assembly-CSharp-firstpass` в 2.x (итого 220 экспортов против 215 в базе; сборка делалась и проверялась только под COM3D2 2.x).
@@ -62,7 +62,7 @@ First public binary release based on [krypto5863](https://github.com/krypto5863)
 
 ### v1.0.0 (2026-12-18)
 
-[krypto5863](https://github.com/krypto5863) 氏の x64 `cm3d2.dll` 再構築ソースをベースにした初回バイナリリリースです。
+[krypto5863](https://github.com/krypto5863) 氏の x64 `cm3d2.dll` 再構築ソースをベースにした初回リリースです。
 
 #### ABI・互換性
 - 2.x の `Assembly-CSharp-firstpass` が使用する `DLL_FileSystemDelegate_*` の 5 関数 (`CreateFile`, `DeleteFile`, `SetCallBackForIsExistent`, `SetCallBackForMallocFile`, `SetCallBackForCreateFile`) を実装 (計 220 エクスポート、ベース版は 215。本ビルドは COM3D2 2.x のみを対象・検証済み)。

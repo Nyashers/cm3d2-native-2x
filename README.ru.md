@@ -3,11 +3,12 @@
 [English](README.md) | **Русский** | [日本語](README.ja.md)
 
 [![Release](https://img.shields.io/github/v/release/Nyashers/cm3d2-native-2x?style=flat-square)](https://github.com/Nyashers/cm3d2-native-2x/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/Nyashers/cm3d2-native-2x/build.yml?branch=main&style=flat-square)](https://github.com/Nyashers/cm3d2-native-2x/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/Windows-x64-blue?style=flat-square)](#совместимость)
 
 Замена оригинальной `COM3D2x64_Data\Plugins\cm3d2.dll` (x64) на базе открытой реконструкции [krypto5863](https://github.com/krypto5863), доработанная под COM3D2 2.x (проверено на 2.36.2).
 
-В этом репозитории лежат только документация, чейнджлог и трекер багов. Готовые сборки выкладываются во вкладке [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases), исходный код сюда не заливается.
+В репозитории лежат полные исходники на C++17, контракт-тесты и CI-сборка через GitHub Actions. Готовые бинарники выкладываются во вкладке [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases).
 
 ## Что изменено по сравнению с оригиналом и сборкой krypto5863
 
@@ -48,6 +49,18 @@
 4. Запускайте игру как обычно. При первом старте с BepInEx создастся `BepInEx\cache\cm3d2_folder_<hash>.cache`, дальше он будет подхватываться сам и пересобираться при любых изменениях в папках.
 
 Для отката удалите `cm3d2.dll`, переименуйте `###cm3d2.dll` обратно в `cm3d2.dll` и при желании удалите `BepInEx\cache\cm3d2_folder_*.cache`.
+
+## Сборка из исходников
+
+Нужны Windows x64, Visual Studio 2022 (MSVC C++17) и CMake 3.21+.
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure
+```
+
+Собранная библиотека появится в `build\Release\cm3d2_reconstructed.dll` (переименуйте её в `cm3d2.dll` перед копированием в `COM3D2x64_Data\Plugins\`). Также можно собирать через `.\build.ps1 -Config Release`.
 
 ## Совместимость
 

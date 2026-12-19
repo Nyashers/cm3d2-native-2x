@@ -3,11 +3,12 @@
 **English** | [Русский](README.ru.md) | [日本語](README.ja.md)
 
 [![Release](https://img.shields.io/github/v/release/Nyashers/cm3d2-native-2x?style=flat-square)](https://github.com/Nyashers/cm3d2-native-2x/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/Nyashers/cm3d2-native-2x/build.yml?branch=main&style=flat-square)](https://github.com/Nyashers/cm3d2-native-2x/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/Windows-x64-blue?style=flat-square)](#compatibility)
 
 Drop-in replacement for `COM3D2x64_Data\Plugins\cm3d2.dll`, built from [krypto5863](https://github.com/krypto5863)'s public-domain reconstruction and reworked for COM3D2 2.x (tested on 2.36.2).
 
-This repo only hosts docs, release notes, and issue reports. Prebuilt binaries are published under [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases); source code is not uploaded here.
+Full C++17 source code, contract tests, and a GitHub Actions CI build workflow are included in this repo. Prebuilt binaries are published under [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases).
 
 ## What changed over original and krypto5863
 
@@ -48,6 +49,18 @@ The upstream krypto5863 repo targeted 2.5 and was only tested on synthetic fixtu
 4. Launch the game. First start creates `BepInEx\cache\cm3d2_folder_<hash>.cache` (if BepInEx is present); next launches read from it automatically and rebuild whenever a folder changes.
 
 To uninstall, delete `cm3d2.dll`, rename `###cm3d2.dll` back to `cm3d2.dll`, and optionally remove `BepInEx\cache\cm3d2_folder_*.cache`.
+
+## Building from source
+
+Requires Windows x64, Visual Studio 2022 (MSVC C++17 toolset), and CMake 3.21+.
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel
+ctest --test-dir build -C Release --output-on-failure
+```
+
+The built binary is written to `build\Release\cm3d2_reconstructed.dll` (rename it to `cm3d2.dll` before dropping into `COM3D2x64_Data\Plugins\`). You can also use `.\build.ps1 -Config Release`.
 
 ## Compatibility
 

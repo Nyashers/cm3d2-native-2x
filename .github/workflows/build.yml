@@ -1,0 +1,41 @@
+name: Build Windows x64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (x64)
+        run: cmake -S . -B build -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Run CTest
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Stage artifact and print SHA-256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\COM3D2x64_Data\Plugins | Out-Null
+          Copy-Item build\Release\cm3d2_reconstructed.dll dist\COM3D2x64_Data\Plugins\cm3d2.dll
+          Copy-Item THIRD_PARTY_NOTICES.txt dist\THIRD_PARTY_NOTICES.txt
+          $item = Get-Item dist\COM3D2x64_Data\Plugins\cm3d2.dll
+          $hash = (Get-FileHash $item.FullName -Algorithm SHA256).Hash
+          Write-Host "cm3d2.dll size: $($item.Length) B"
+          Write-Host "cm3d2.dll SHA-256: $hash"
+
+      - name: Upload cm3d2.dll artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cm3d2-native-x64-release
+          path: dist/
