@@ -88,4 +88,4 @@ Get-FileHash .\COM3D2x64_Data\Plugins\cm3d2.dll -Algorithm SHA256
 
 ## Лицензии и авторы
 
-Основано на публичной реконструкции [krypto5863](https://github.com/krypto5863) (The Unlicense). Внутри слинкованы Kirikiri Z (`tjs2`, `KAGParser`, BSD-3-Clause) и `stb_vorbis` / `stb_image` (MIT / Public Domain). Полные тексты уведомлений лежат в [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) и внутри архива релиза. Также см. [CHANGELOG.md](CHANGELOG.md) и [LICENSE](LICENSE).
+Основано на публичной реконструкции [krypto5863](https://github.com/krypto5863) (The Unlicense). Внутри слинкованы Kirikiri Z (`tjs2`, `KAGParser`, BSD-3-Clause) и `stb_vorbis` / `stb_image` (MIT / Public Domain). Полные тексты уведомлений лежат в [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) и внутри архива релиза. Этот репозиторий и все доработки распространяются под [GNU GPL v3.0](LICENSE). История изменений: [CHANGELOG.md](CHANGELOG.md).

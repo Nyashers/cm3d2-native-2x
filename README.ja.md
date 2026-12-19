@@ -88,4 +88,4 @@ Get-FileHash .\COM3D2x64_Data\Plugins\cm3d2.dll -Algorithm SHA256
 
 ## クレジット・ライセンス
 
-[krypto5863](https://github.com/krypto5863) 氏のパブリックドメイン再構築ソース (The Unlicense) をベースにし、吉里吉里 Z (`tjs2`, `KAGParser`, BSD-3-Clause) と `stb_vorbis` / `stb_image` (MIT / Public Domain) を含んでいます。ライセンス全文は [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) およびリリース zip に同梱しています。[CHANGELOG.md](CHANGELOG.md) と [LICENSE](LICENSE) もあわせて参照してください。
+[krypto5863](https://github.com/krypto5863) 氏のパブリックドメイン再構築ソース (The Unlicense) をベースにし、吉里吉里 Z (`tjs2`, `KAGParser`, BSD-3-Clause) と `stb_vorbis` / `stb_image` (MIT / Public Domain) を含んでいます。ライセンス全文は [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) およびリリース zip に同梱しています。本リポジトリおよび改変部分は [GNU GPL v3.0](LICENSE) で公開しています。変更履歴は [CHANGELOG.md](CHANGELOG.md) を参照してください。

@@ -88,4 +88,4 @@ If this build helped your setup and you want to support further work, you can le
 
 ## Credits & licenses
 
-Built on [krypto5863](https://github.com/krypto5863)'s public-domain reconstruction (The Unlicense), linking Kirikiri Z (`tjs2`, `KAGParser`, BSD-3-Clause) and `stb_vorbis` / `stb_image` (MIT / Public Domain). Full notices are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) and inside the release zip. See [CHANGELOG.md](CHANGELOG.md) and [LICENSE](LICENSE).
+Built on [krypto5863](https://github.com/krypto5863)'s public-domain reconstruction (The Unlicense), linking Kirikiri Z (`tjs2`, `KAGParser`, BSD-3-Clause) and `stb_vorbis` / `stb_image` (MIT / Public Domain). Full notices are in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) and inside the release zip. This repository and its modifications are licensed under [GNU GPL v3.0](LICENSE). See [CHANGELOG.md](CHANGELOG.md) for release history.

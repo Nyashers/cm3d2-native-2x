@@ -28,6 +28,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path dist\COM3D2x64_Data\Plugins | Out-Null
           Copy-Item build\Release\cm3d2_reconstructed.dll dist\COM3D2x64_Data\Plugins\cm3d2.dll
+          Copy-Item LICENSE dist\LICENSE
           Copy-Item THIRD_PARTY_NOTICES.txt dist\THIRD_PARTY_NOTICES.txt
           $item = Get-Item dist\COM3D2x64_Data\Plugins\cm3d2.dll
           $hash = (Get-FileHash $item.FullName -Algorithm SHA256).Hash
