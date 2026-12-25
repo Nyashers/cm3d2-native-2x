@@ -454,25 +454,27 @@ bool CM3D2_KagScript::tagRCall(CM3D2_KagTagSupport* support) {
     const std::wstring replaced_base = applyReplace(base);
     const std::wstring storage = replaced_base + extension;
     if (on_rcall_function) on_rcall_function(this, toUtf8(storage).c_str(), "");
-    // The record keeps the (replaced) base name as its label; r_return later jumps to "*RET_" + label (+ "_" + id), the
-    // convention of the scenarios (@R_call file="X" ... *RET_X). Found with kag_save_probe/real scenarios: the record label in the
-    // original save data is the base name, and a script with *RET_ labels continues after the call.
-    calls_.push(parser_->GetStorageName().c_str(), replaced_base, id);
+    // The record keeps the unreplaced base name as its label; r_return later jumps to "*RET_" + label (+ "_" + id),
+    // matching personality-templated scenarios (@R_call file="?_VIP_08000" -> loads C1_VIP_08000.ks, returns to *RET_?_VIP_08000).
+    // Confirmed against original cm3d2.dll (serialized record stores "?_sub", not "C1_sub").
+    calls_.push(parser_->GetStorageName().c_str(), base, id);
     loadScenario(storage);
     paused_ = false;
     return false;
 }
 
 bool CM3D2_KagScript::tagRReturn(CM3D2_KagTagSupport*) {
+    // Original cm3d2.dll fires on_rreturn("", "") before popping the record stack (even when empty);
+    // ScriptManager.OnRReturnEvent relies on pre-pop depth (kag.r_callStackDepth - 1).
+    if (on_rreturn_function) on_rreturn_function(this, "", "");
     std::wstring storage;
     std::wstring label;
     if (!calls_.pop(storage, label)) {
         // Empty record list: the original still loads the (empty) storage, which fires the load callback with ("", "") and
-        // leaves the parser without a storage name (c1_vip_04400.ks ends with an unmatched [R_return]); no return callback.
+        // leaves the parser without a storage name (c1_vip_04400.ks ends with an unmatched [R_return]).
         loadScenario(std::wstring());
         return false;
     }
-    if (on_rreturn_function) on_rreturn_function(this, toUtf8(storage).c_str(), toUtf8(label).c_str());
     loadScenario(storage);
     goToLabel(label);
     paused_ = false;

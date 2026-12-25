@@ -69,11 +69,20 @@ uint8_t CM3D2_CALL attributeTag(CM3D2_KagTagSupport* tag) {
 
 void CM3D2_CALL onCall(const CM3D2_KagScript*, const char* a, const char* b) { g_log.push_back(std::string("call ") + a + "|" + b); }
 void CM3D2_CALL onRCall(const CM3D2_KagScript*, const char* a, const char* b) { g_log.push_back(std::string("rcall ") + a + "|" + b); }
+void CM3D2_CALL onRReturn(const CM3D2_KagScript*, const char* a, const char* b) {
+    g_log.push_back(std::string("rreturn ") + a + "|" + b + "|d=" + std::to_string(DLL_KAG_GetRCallStackDepth(&g_kag)));
+}
 void CM3D2_CALL onLoad(const CM3D2_KagScript*, const char* a, const char* b) { g_log.push_back(std::string("load ") + a + "|" + b); }
 void CM3D2_CALL onReturn(const CM3D2_KagScript*, const char* a, int n) { g_log.push_back(std::string("return ") + a + "|" + std::to_string(n)); }
 void CM3D2_CALL onReplace(const CM3D2_KagScript*, const char* in, char* out, int capacity) {
     g_log.push_back(std::string("replace ") + in);
-    std::snprintf(out, static_cast<size_t>(capacity), "%s", std::strcmp(in, "swap.ks") == 0 ? "b.ks" : in);
+    std::string text(in);
+    if (text == "swap.ks") {
+        text = "b.ks";
+    } else if (!text.empty() && text[0] == '?') {
+        text = "C1" + text.substr(1);
+    }
+    std::snprintf(out, static_cast<size_t>(capacity), "%s", text.c_str());
 }
 void CM3D2_CALL onLabel(CM3D2_KagScript*, uint8_t seen) { g_log.push_back("label seen=" + std::to_string(seen)); }
 
@@ -92,6 +101,10 @@ int main() try {
     write(folder, "d.ks", "*d0\nD1[r_call file=\"b\"]\nD2[r_return]\nD3\n");
     write(folder, "rr.ks", "[r_call file=\"b.ks\"]\n");
     write(folder, "f.ks", "*f0\nF1[call file=\"swap.ks\" label=\"*sub\"]\nF2\n");
+    write(folder, "vip.ks", "*start\nV0[r_call file=\"?_ev\"]\nLOOP\n*RET_?_ev\nV1[r_call file=\"?_ev2\" id=7]\nLOOP2\n*RET_?_ev2_7\nV2[s]\n");
+    write(folder, "C1_ev.ks", "E1[r_return]\n");
+    write(folder, "C1_ev2.ks", "E2[r_return]\n");
+    write(folder, "unmatched_rret.ks", "U[r_return]\n");
 
     CM3D2_TjsScriptHandle tjs = nullptr;
     DLL_TJS_CreateTjsScriptClass(nullptr, &tjs);
@@ -175,6 +188,29 @@ int main() try {
     DLL_KAG_Exec(&g_kag);
     require(!g_log.empty() && g_log[0] == "rcall ksks|", "a dotted name becomes the extension twice");
     DLL_KAG_SetOnRCallFunction(&g_kag, nullptr);
+
+    // r_call with replace callback: loads replaced storage (C1_ev.ks) but returns to unreplaced label (*RET_?_ev / *RET_?_ev2_7).
+    // on_rreturn fires ("", "") before popping (depth still reflects the active r_call), and also fires on empty stack.
+    DLL_KAG_SetReplaceFunction(&g_kag, onReplace);
+    DLL_KAG_SetOnRCallFunction(&g_kag, onRCall);
+    DLL_KAG_SetOnRReturnFunction(&g_kag, onRReturn);
+    g_log.clear();
+    loadFile(&g_kag, "vip.ks");
+    require(DLL_KAG_Exec(&g_kag) == 1, "vip.ks reaches [s] after two r_return jumps");
+    require(text(&g_kag) == "V0E1V1E2V2", "r_return jumps to unreplaced *RET_?_... labels");
+    require(DLL_KAG_GetRCallStackDepth(&g_kag) == 0, "r_call stack empty after returns");
+    bool saw_rret_prepop = false;
+    for (const auto& entry : g_log) {
+        if (entry == "rreturn ||d=1") saw_rret_prepop = true;
+    }
+    require(saw_rret_prepop, "on_rreturn receives empty strings before popping");
+    g_log.clear();
+    loadFile(&g_kag, "unmatched_rret.ks");
+    DLL_KAG_Exec(&g_kag);
+    require(!g_log.empty() && g_log[0] == "rreturn ||d=0", "on_rreturn fires on empty stack with depth 0");
+    DLL_KAG_SetReplaceFunction(&g_kag, nullptr);
+    DLL_KAG_SetOnRCallFunction(&g_kag, nullptr);
+    DLL_KAG_SetOnRReturnFunction(&g_kag, nullptr);
 
     // AddTag keeps the first handler; RemoveTag reports whether it removed one.
     require(DLL_KAG_RemoveTag(&g_kag, "mytag") == 1 && DLL_KAG_RemoveTag(&g_kag, "mytag") == 0, "remove tag");
