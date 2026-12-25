@@ -6,6 +6,13 @@
 
 ## English
 
+### v1.0.1 (2026-12-25)
+
+#### Fixes
+- Fixed infinite event loops on personality-templated `@R_call` / `@R_return` scenarios (e.g. `VIP_main_0001.ks` calling `@R_call file="?_VIP_08000"` and failing to find `*RET_C1_VIP_08000`): `tagRCall` now pushes the unreplaced base name onto the record stack so `@R_return` jumps to `*RET_?_VIP_08000` and save serialization matches original `cm3d2.dll` byte-for-byte.
+- Fixed `on_rreturn` callback timing and arguments: fires `("", "")` before popping the `R_call` stack (including when empty), matching original `cm3d2.dll` and `ScriptManager.OnRReturnEvent`.
+- Added regression tests for both in `tests/kag_script_contract.cpp`.
+
 ### v1.0.0 (2026-12-18)
 
 First public release based on [krypto5863](https://github.com/krypto5863)'s x64 `cm3d2.dll` source reconstruction.
@@ -33,6 +40,13 @@ First public release based on [krypto5863](https://github.com/krypto5863)'s x64 
 
 ## Русский
 
+### v1.0.1 (2026-12-25)
+
+#### Исправления
+- Исправлено зацикливание ивентов с шаблоном характера в `@R_call` / `@R_return` (например `VIP_main_0001.ks` с `@R_call file="?_VIP_08000"` и ошибкой отсутствующей метки `*RET_C1_VIP_08000`): в стек `R_call` теперь записывается исходное имя до подстановки (`?_VIP_08000`), возврат идёт на `*RET_?_VIP_08000`, а сериализация в сейв совпадает с оригинальной `cm3d2.dll` байт-в-байт.
+- Исправлен порядок вызова и аргументы `on_rreturn`: коллбек вызывается с `("", "")` до снятия записи со стека (включая пустой стек), как в оригинальной `cm3d2.dll` и как ожидает `ScriptManager.OnRReturnEvent`.
+- Добавлены регрессионные тесты в `tests/kag_script_contract.cpp`.
+
 ### v1.0.0 (2026-12-18)
 
 Первый публичный релиз на базе x64-реконструкции `cm3d2.dll` от [krypto5863](https://github.com/krypto5863).
@@ -59,6 +73,13 @@ First public release based on [krypto5863](https://github.com/krypto5863)'s x64 
 ---
 
 ## 日本語
+
+### v1.0.1 (2026-12-25)
+
+#### 修正
+- 性格プレフィックス置換を含む `@R_call` / `@R_return` シナリオでイベントがループする不具合を修正 (`VIP_main_0001.ks` の `@R_call file="?_VIP_08000"` で `*RET_C1_VIP_08000` が見つからず先頭から繰り返される問題)。`tagRCall` が置換前のベース名をスタックに保存するようにし、`*RET_?_VIP_08000` への復帰とセーブシリアライズをオリジナル `cm3d2.dll` と完全一致させました。
+- `on_rreturn` コールバックの呼び出し順と引数を修正し、スタック pop 前（空スタック時も含む）に `("", "")` で発火するようオリジナル `cm3d2.dll` および `ScriptManager.OnRReturnEvent` に合わせました。
+- `tests/kag_script_contract.cpp` に回帰テストを追加。
 
 ### v1.0.0 (2026-12-18)
 

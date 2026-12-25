@@ -25,6 +25,7 @@ The upstream krypto5863 repo targeted 2.5 and was only tested on synthetic fixtu
 - Added an in-memory `warc` header check before writing `*_tmp` files on non-convertible `warp` patches (no wasted disk writes on every launch).
 - Added a depth limit (64) and canonical-path cycle detection for NTFS junctions/symlinks; cache validation checks the target directory's `mtime`, not the junction itself.
 - Capped retained `MapSnapshot` history to 8 generations and pruned expired `weak_ptr` entries from `g_shared_archives`.
+- Fixed KAG `@R_call` / `@R_return` label lookup and `on_rreturn` pre-pop callback parity with original `cm3d2.dll` (fixing infinite loops on personality-templated scenarios such as `VIP_main_0001.ks`).
 - Built as a clean stripped `Release` x64 DLL (`1.38 MB`), statically linked against CRT (only 5 standard Windows DLL imports: `KERNEL32`, `bcrypt`, `SETUPAPI`, `HID`, `DINPUT8`), with no `.pdb` paths or local build strings inside.
 
 | Item | Original | krypto5863 (`4.09 MB`) | This build (`1.38 MB`) |
@@ -44,7 +45,7 @@ The upstream krypto5863 repo targeted 2.5 and was only tested on synthetic fixtu
    ```text
    COM3D2x64_Data\Plugins\cm3d2.dll -> COM3D2x64_Data\Plugins\###cm3d2.dll
    ```
-2. Grab `cm3d2-native-v1.0.0-x64.zip` from [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases/latest).
+2. Grab `cm3d2-native-v1.0.1-x64.zip` from [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases/latest).
 3. Extract it into the game root folder (next to `COM3D2x64.exe`) so the DLL goes to `COM3D2x64_Data\Plugins\cm3d2.dll`.
 4. Launch the game. First start creates `BepInEx\cache\cm3d2_folder_<hash>.cache` (if BepInEx is present); next launches read from it automatically and rebuild whenever a folder changes.
 
@@ -73,10 +74,8 @@ The built binary is written to `build\Release\cm3d2_reconstructed.dll` (rename i
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `cm3d2-native-v1.0.0-x64.zip` | 673,117 B | `7F1E76643C01EED4E51F381E11139B5DB7798621326D4EEED6D06181ECCDC87A` |
-| `COM3D2x64_Data/Plugins/cm3d2.dll` | 1,446,400 B | `F980408026F74F0D8BBFA17CE717E1E22D38E849CC1A735C841CACFACEAF4291` |
-
-VirusTotal scan (`cm3d2.dll`): https://www.virustotal.com/gui/file/f980408026f74f0d8bbfa17ce717e1e22d38e849cc1a735c841cacfaceaf4291/detection
+| `cm3d2-native-v1.0.1-x64.zip` | 673,032 B | `0FCAE61DFC981502BDA234EECD421907E495EB3821440436026655FA95227BFB` |
+| `COM3D2x64_Data/Plugins/cm3d2.dll` | 1,446,400 B | `FF68A5D21989A9C9D1B147EE123D03569E77FBA19EC72C8F2D11F3BD989411E2` |
 
 ```powershell
 Get-FileHash .\COM3D2x64_Data\Plugins\cm3d2.dll -Algorithm SHA256

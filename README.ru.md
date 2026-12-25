@@ -25,6 +25,7 @@
 - Перед созданием временных `*_tmp` для `warp`-архивов заголовок `warc` проверяется в памяти, так что неконвертируемые патчи не дёргают диск при каждом старте.
 - Для NTFS junction/symlink добавлены лимит глубины (64) и проверка циклов по каноническому пути, а валидация кэша смотрит реальный `mtime` целевой папки, а не самого junction.
 - Ограничена история `MapSnapshot` (не больше 8 поколений) и добавлена чистка протухших `weak_ptr` в `g_shared_archives`.
+- Исправлены возвратные метки KAG `@R_call` / `@R_return` и порядок вызова `on_rreturn` под оригинал `cm3d2.dll` (устранено зацикливание ивентов с шаблоном характера вроде `VIP_main_0001.ks`).
 - Собрано в чистый `Release` x64 (`1.38 МБ`), CRT прилинкован статически (в импортах только 5 системных DLL Windows: `KERNEL32`, `bcrypt`, `SETUPAPI`, `HID`, `DINPUT8`), без `.pdb` и локальных путей сборки внутри файла.
 
 | Параметр | Оригинал | krypto5863 (`4.09 МБ`) | Эта сборка (`1.38 МБ`) |
@@ -44,7 +45,7 @@
    ```text
    COM3D2x64_Data\Plugins\cm3d2.dll -> COM3D2x64_Data\Plugins\###cm3d2.dll
    ```
-2. Скачайте `cm3d2-native-v1.0.0-x64.zip` из [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases/latest).
+2. Скачайте `cm3d2-native-v1.0.1-x64.zip` из [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases/latest).
 3. Распакуйте в корень игры (рядом с `COM3D2x64.exe`), чтобы новый файл попал в `COM3D2x64_Data\Plugins\cm3d2.dll`.
 4. Запускайте игру как обычно. При первом старте с BepInEx создастся `BepInEx\cache\cm3d2_folder_<hash>.cache`, дальше он будет подхватываться сам и пересобираться при любых изменениях в папках.
 
@@ -73,10 +74,8 @@ ctest --test-dir build -C Release --output-on-failure
 
 | Файл | Размер | SHA-256 |
 |---|---:|---|
-| `cm3d2-native-v1.0.0-x64.zip` | 673 117 Б | `7F1E76643C01EED4E51F381E11139B5DB7798621326D4EEED6D06181ECCDC87A` |
-| `COM3D2x64_Data/Plugins/cm3d2.dll` | 1 446 400 Б | `F980408026F74F0D8BBFA17CE717E1E22D38E849CC1A735C841CACFACEAF4291` |
-
-Скан VirusTotal (`cm3d2.dll`): https://www.virustotal.com/gui/file/f980408026f74f0d8bbfa17ce717e1e22d38e849cc1a735c841cacfaceaf4291/detection
+| `cm3d2-native-v1.0.1-x64.zip` | 673 032 Б | `0FCAE61DFC981502BDA234EECD421907E495EB3821440436026655FA95227BFB` |
+| `COM3D2x64_Data/Plugins/cm3d2.dll` | 1 446 400 Б | `FF68A5D21989A9C9D1B147EE123D03569E77FBA19EC72C8F2D11F3BD989411E2` |
 
 ```powershell
 Get-FileHash .\COM3D2x64_Data\Plugins\cm3d2.dll -Algorithm SHA256

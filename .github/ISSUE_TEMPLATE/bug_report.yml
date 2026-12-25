@@ -14,7 +14,7 @@ body:
     id: release_version
     attributes:
       label: "Release version / Версия релиза / バージョン"
-      placeholder: "v1.0.0"
+      placeholder: "v1.0.1"
     validations:
       required: true
 

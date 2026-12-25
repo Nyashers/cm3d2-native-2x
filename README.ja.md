@@ -25,6 +25,7 @@
 - 変換できない `warp` パッチで毎回 `*_tmp` を作り直す挙動をやめ、メモリ上で `warc` ヘッダを確認してから書き出すように修正。
 - NTFS ジャンクション / シンボリックリンク向けに再帰深度上限 (64) と正規化パスでの循環チェックを追加。キャッシュ検証時もジャンクション自体ではなくリンク先の `mtime` を見るように修正。
 - `MapSnapshot` の保持世代数を最大 8 に制限し、`g_shared_archives` に残る期限切れの `weak_ptr` を掃除するように修正。
+- KAG の `@R_call` / `@R_return` 復帰ラベル解決と `on_rreturn` 発火順をオリジナル `cm3d2.dll` と一致させ、`VIP_main_0001.ks` など性格置換シナリオでのイベントループを修正。
 - 余計なデバッグ情報やローカルパスを抜いた `Release` x64 ビルド (`1.38 MB`)。CRT 静的リンクのため依存 DLL は Windows 標準の 5 個 (`KERNEL32`, `bcrypt`, `SETUPAPI`, `HID`, `DINPUT8`) のみです。
 
 | 項目 | オリジナル | krypto5863 (`4.09 MB`) | 本ビルド (`1.38 MB`) |
@@ -44,7 +45,7 @@
    ```text
    COM3D2x64_Data\Plugins\cm3d2.dll -> COM3D2x64_Data\Plugins\###cm3d2.dll
    ```
-2. [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases/latest) から `cm3d2-native-v1.0.0-x64.zip` をダウンロードします。
+2. [Releases](https://github.com/Nyashers/cm3d2-native-2x/releases/latest) から `cm3d2-native-v1.0.1-x64.zip` をダウンロードします。
 3. ゲームのルートフォルダ (`COM3D2x64.exe` と同じ場所) に展開し、`COM3D2x64_Data\Plugins\cm3d2.dll` に配置します。
 4. そのまま起動します。BepInEx が入っていれば初回起動時に `BepInEx\cache\cm3d2_folder_<hash>.cache` が作られ、次回から自動でキャッシュが使われます。
 
@@ -73,10 +74,8 @@ ctest --test-dir build -C Release --output-on-failure
 
 | ファイル | サイズ | SHA-256 |
 |---|---:|---|
-| `cm3d2-native-v1.0.0-x64.zip` | 673,117 B | `7F1E76643C01EED4E51F381E11139B5DB7798621326D4EEED6D06181ECCDC87A` |
-| `COM3D2x64_Data/Plugins/cm3d2.dll` | 1,446,400 B | `F980408026F74F0D8BBFA17CE717E1E22D38E849CC1A735C841CACFACEAF4291` |
-
-VirusTotal (`cm3d2.dll`): https://www.virustotal.com/gui/file/f980408026f74f0d8bbfa17ce717e1e22d38e849cc1a735c841cacfaceaf4291/detection
+| `cm3d2-native-v1.0.1-x64.zip` | 673,032 B | `0FCAE61DFC981502BDA234EECD421907E495EB3821440436026655FA95227BFB` |
+| `COM3D2x64_Data/Plugins/cm3d2.dll` | 1,446,400 B | `FF68A5D21989A9C9D1B147EE123D03569E77FBA19EC72C8F2D11F3BD989411E2` |
 
 ```powershell
 Get-FileHash .\COM3D2x64_Data\Plugins\cm3d2.dll -Algorithm SHA256
